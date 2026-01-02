@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+
+/* ========================
+   GLOBAL STYLES
+======================== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #f0f4f8, #e2e8f0);
+}
+
+.app-container {
+  max-width: 900px;
+  margin: 0px auto;
+  padding: 20px;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+
+
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2563eb;
+  color: white;
+  padding: 0px 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .logo {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  position: relative;
+}
+
+.nav-links li {
+  cursor: pointer;
+  transition: 0.3s all;
+  padding: 5px 10px;
+  border-radius: 6px;
+  position: relative;
+}
+
+.nav-links li:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.nav-links li.active {
+  background: white;
+  color: #2563eb;
+  font-weight: bold;
+}
+
+/* Submenu */
+.sub-menu {
+  display: none;
+  position: absolute;
+  top: 30px; /* adjust based on navbar height */
+  left: 0;
+  background: #2563eb;
+  border-radius: 6px;
+  list-style: none;
+  padding: 5px 0;
+  min-width: 150px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  z-index: 100;
+}
+
+.nav-links li:hover .sub-menu {
+  display: block;
+}
+
+.sub-menu li {
+  padding: 8px 15px;
+  color: white;
+  border-radius: 4px;
+  transition: 0.2s all;
+}
+
+.sub-menu li:hover {
+  background: #bac8e5;
+}
+
+
+/* SECTION */
+.section {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  margin-bottom: 25px;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+
+/* ========================
+   FORM STYLES
+======================== */
+.form-card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  margin-bottom: 30px;
+  transform: translateY(-20px);
+  opacity: 0;
+  animation: slideDown 0.7s forwards;
+}
+
+.form-card h2 {
+  margin-bottom: 15px;
+  color: #2563eb;
+}
+
+.form-card p {
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  outline: none;
+  transition: 0.3s all;
+}
+
+input[type="text"]:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.3);
+}
+
+button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s all;
+}
+
+button:hover {
+  background: #1e40af;
+  transform: scale(1.03);
+}
+
+button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ========================
+   RESULT CARD STYLES
+======================== */
+.result-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.result-card h3, .result-card h4 {
+  color: #2563eb;
+}
+
+.query-text {
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.highlight {
+  display: flex;
+  gap: 20px;
+  margin: 15px 0;
+}
+
+.highlight div {
+  flex: 1;
+  background: #eef2ff;
+  padding: 15px;
+  border-radius: 10px;
+  position: relative;
+  transition: 0.3s all;
+}
+
+.highlight div:hover {
+  background: #dbeafe;
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2);
+}
+
+.observation {
+  background: #ecfeff;
+  padding: 12px;
+  border-left: 4px solid #06b6d4;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.threshold {
+  font-weight: bold;
+  color: #16a34a;
+}
+
+/* ========================
+   SCORE LIST STYLES
+======================== */
+.score-list {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.score-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.score-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+  transition: 0.3s all;
+}
+
+.score-list li:hover {
+  background: #f3f4f6;
+  transform: translateX(5px);
+  border-radius: 5px;
+}
+
+/* ========================
+   ANIMATIONS
+======================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
